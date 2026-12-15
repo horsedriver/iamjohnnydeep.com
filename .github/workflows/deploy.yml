@@ -36,3 +36,6 @@ jobs:
           grep -q "Employee registration terminal" out/music/index.html
           test ! -d out/ep
           python3 scripts/check-export.py out
+
+      - name: Rehearse protected release boundaries
+        run: python3 scripts/test-stage-release.py
