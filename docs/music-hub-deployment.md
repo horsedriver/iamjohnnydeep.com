@@ -21,3 +21,8 @@ the public Music Hub returns HTTP 200 and the private RC2 entry returns
 HTTP 401 without credentials. Verify protected media URLs separately.
 Do not enable automatic promotion until these gates and rollback have
 been tested in isolation. Coordinate with the RC2 release owner.
+
+The rollback fixture test exercises a simulated smoke-test failure and
+checks restoration of original content and file modes. It is not a
+production activation implementation: directory renames are used only
+inside disposable fixtures, not against the actual hosting document root.

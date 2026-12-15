@@ -39,3 +39,6 @@ jobs:
 
       - name: Rehearse protected release boundaries
         run: python3 scripts/test-stage-release.py
+
+      - name: Rehearse rollback on disposable fixtures
+        run: python3 scripts/test-rollback.py
