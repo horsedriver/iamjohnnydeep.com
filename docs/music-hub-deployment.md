@@ -8,3 +8,16 @@ runner with authenticated SSH host verification, a private backup, normalized
 public file modes, asset-first activation, media integrity checks, HTTPS
 smoke tests, and rollback. Do not use the historical deploy workflow.
 Camera tests must use synthetic media, never a real webcam.
+
+## Parallel release boundary
+
+Preserve the complete production /ep/ and /private-rc2/ trees, including
+hidden access-control files. Preserve the authentication configuration
+outside the document root. Never copy credentials or private release
+assets into this public repository.
+
+Before and after any future promotion, compare media manifests and verify
+the public Music Hub returns HTTP 200 and the private RC2 entry returns
+HTTP 401 without credentials. Verify protected media URLs separately.
+Do not enable automatic promotion until these gates and rollback have
+been tested in isolation. Coordinate with the RC2 release owner.
