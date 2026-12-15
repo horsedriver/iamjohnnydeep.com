@@ -6,3 +6,6 @@ node_modules/
 !.env.example
 .DS_Store
 npm-debug.log*
+
+# Media is provisioned separately on the hosting server.
+/public/ep/
