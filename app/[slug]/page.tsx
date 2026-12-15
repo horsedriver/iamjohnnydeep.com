@@ -1,3 +1,5 @@
+import IHRResources from "@/components/ihr-resources";
+import EPPlayer from "@/components/ep-player";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -63,6 +65,7 @@ export default async function ContentPage({ params }: PageProps) {
           </div>
         </div>
         <div className="grid gap-4">
+          {slug === "music" ? <><EPPlayer /><IHRResources /></> : <>
           <div className="panel grid-line min-h-52 p-5">
             <p className="mono text-xs uppercase text-[var(--acid)]">Content status</p>
             <p className="mt-16 max-w-md text-2xl font-black uppercase">
@@ -91,7 +94,7 @@ export default async function ContentPage({ params }: PageProps) {
               </p>
             </article>
             );
-          })}
+          })}</>}
         </div>
       </div>
     </section>
