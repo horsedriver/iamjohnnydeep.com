@@ -49,3 +49,6 @@ jobs:
           export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
           test -x "$CHROME_BIN"
           node scripts/test-camera.mjs
+
+      - name: Rehearse targeted file activation and rollback
+        run: python3 scripts/test-targeted-rollback.py
