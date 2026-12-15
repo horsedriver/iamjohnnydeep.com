@@ -26,3 +26,7 @@ The rollback fixture test exercises a simulated smoke-test failure and
 checks restoration of original content and file modes. It is not a
 production activation implementation: directory renames are used only
 inside disposable fixtures, not against the actual hosting document root.
+
+The synthetic camera regression is a validation-only CI gate. It runs
+against a loopback static export with a temporary browser profile and
+fake media devices; it does not access the production site or real camera.

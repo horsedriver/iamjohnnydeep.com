@@ -42,3 +42,10 @@ jobs:
 
       - name: Rehearse rollback on disposable fixtures
         run: python3 scripts/test-rollback.py
+
+      - name: Synthetic camera regression
+        timeout-minutes: 3
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROME_BIN"
+          node scripts/test-camera.mjs
